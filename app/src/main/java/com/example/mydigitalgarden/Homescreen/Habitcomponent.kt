@@ -43,6 +43,11 @@ fun Habitcompo(
 
 )
 {
+    data class Habit(
+        val name: String,
+        val streak: Int,
+        val isCompleted: Boolean
+    )
     Row(
         modifier = Modifier
             .fillMaxWidth()

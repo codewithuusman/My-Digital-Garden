@@ -27,6 +27,13 @@ import com.example.mydigitalgarden.ui.theme.GardenText
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Homescreen() {
+    val myHabitList = listOf(
+        Habit("Drink Water", 5, true),
+        Habit("Read 10 Pages", 2, false),
+        Habit("Code Kotlin", 12, false),
+        Habit("Walk the Dog", 0, false),
+        Habit("Meditate", 3, true)
+    )
     Scaffold(
         containerColor = GardenBackground,
         topBar = {
@@ -67,13 +74,16 @@ fun Homescreen() {
                 .padding(paddingValues)
         ) {
             // Changed to a standard loop for clarity
-            items(5) { index ->
+            items(0) { index ->
                 Habitcompo(
-                    name = "Habit #$index",
+                    name =  "  Drink water",
                     streak = index * 2,
                     Iscompleted = index % 2 == 0, // Matched the 'I' in your previous screenshot
                     onCheckedChange = { /* Nothing happens yet */ }
                 )
+
+
+
             }
         }
     }
