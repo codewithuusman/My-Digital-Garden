@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import com.example.mydigitalgarden.ui.theme.GardenBackground
 import com.example.mydigitalgarden.ui.theme.GardenGreen
 import com.example.mydigitalgarden.ui.theme.GardenText
+import androidx.compose.foundation.lazy.items
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,12 +75,12 @@ fun Homescreen() {
                 .padding(paddingValues)
         ) {
             // Changed to a standard loop for clarity
-            items(0) { index ->
+            items(items = myHabitList) { habit ->
                 Habitcompo(
-                    name =  "  Drink water",
-                    streak = index * 2,
-                    Iscompleted = index % 2 == 0, // Matched the 'I' in your previous screenshot
-                    onCheckedChange = { /* Nothing happens yet */ }
+                    name = habit.name,           // Use data from the list
+                    streak = habit.streak,       // Use data from the list
+                    Iscompleted = habit.isCompleted,
+                    onCheckedChange = { /* We will fix this later */ }
                 )
 
 
