@@ -80,12 +80,12 @@ fun Homescreen() {
                     name = habit.name,           // Use data from the list
                     streak = habit.streak,       // Use data from the list
                     Iscompleted = habit.isCompleted,
-                    onCheckedChange = { /* We will fix this later */
+                    onCheckedChange = { /* We will fix this later */}
                 )
 
 
 
-            }
+                    }
         }
     }
 }
