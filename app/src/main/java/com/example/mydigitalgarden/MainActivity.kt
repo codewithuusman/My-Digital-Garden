@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
-                    // Route 2: Add Habit (Route name must match the navigate call above)
+                    // Route 2: Add Habit  must match the navigate call above)
                     composable("addhabit") {
                         Addhabit(
                             onBackClick = {
