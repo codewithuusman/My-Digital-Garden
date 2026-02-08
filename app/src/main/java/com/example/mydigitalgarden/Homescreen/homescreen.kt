@@ -27,7 +27,7 @@ import androidx.compose.foundation.lazy.items
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Homescreen() {
+fun Homescreen(onAddClick: () -> Unit) {
     val myHabitList = listOf(
         Habit("Drink Water", 5, true),
         Habit("Read 10 Pages", 2, false),
@@ -61,7 +61,7 @@ fun Homescreen() {
         },
         floatingActionButton = {
             FloatingActionButton(
-                onClick = { /* TODO: To add screen */ },
+                onClick = onAddClick,
                 containerColor = GardenGreen,
                 contentColor = Color.White
             ) {
