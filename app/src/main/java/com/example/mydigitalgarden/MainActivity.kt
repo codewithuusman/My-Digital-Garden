@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
                     navController = navcontroller,
                     startDestination = "homescreen"
                 ) {
-
+                    // Route 1: Home
                     composable("homescreen") {
                         Homescreen(
                             onAddClick = { navcontroller.navigate("addhabit") }
