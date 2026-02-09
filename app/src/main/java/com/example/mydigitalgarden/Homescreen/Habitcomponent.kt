@@ -20,12 +20,20 @@ import com.example.mydigitalgarden.ui.theme.GardenBackground
 import com.example.mydigitalgarden.ui.theme.GardenGreen
 import com.example.mydigitalgarden.ui.theme.GardenText
 import com.example.mydigitalgarden.ui.theme.GardenWhite
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 
 // FIX 1: The Data Class is now OUTSIDE the function
+@Entity(tableName = "habit_table")
 data class Habit(
+    @PrimaryKey(autoGenerate = true) // Room will automatically set ID: 1, 2, 3...
+    val id: Int = 0,
+
     val name: String,
-    val streak: Int,
-    val isCompleted: Boolean
+    val frequency: String, // We added this in Screen 2 ("Daily" or "Weekly")
+    val streak: Int = 0,
+    val isCompleted: Boolean = false,
+    val lastCompletedDate: Long = 0L
 )
 
 @Composable
