@@ -4,37 +4,33 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mydigitalgarden.ui.theme.GardenBackground
 import com.example.mydigitalgarden.ui.theme.GardenGreen
 import com.example.mydigitalgarden.ui.theme.GardenText
-import androidx.compose.foundation.lazy.items
+import com.example.mydigitalgarden.viewmodel.GardenViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Homescreen(onAddClick: () -> Unit) {
-    val myHabitList = listOf(
-        Habit("Drink Water", 5, true),
-        Habit("Read 10 Pages", 2, false),
-        Habit("Code Kotlin", 12, false),
-        Habit("Walk the Dog", 0, false),
-        Habit("Meditate", 3, true)
-    )
+fun Homescreen(
+    onAddClick: () -> Unit,
+    viewmodel: GardenViewModel = viewModel() // Use lowercase 'v' as defined in parameters
+) {
+    // 1. Corrected 'viewModel' to 'viewmodel' to match your parameter name
+    val habitList by viewmodel.allHabits.collectAsState(initial = emptyList())
+
     Scaffold(
         containerColor = GardenBackground,
         topBar = {
@@ -68,24 +64,31 @@ fun Homescreen(onAddClick: () -> Unit) {
                 Icon(Icons.Default.Add, contentDescription = "Add Habit")
             }
         }
-    ) { paddingValues -> // Changed 'PaddingValues' to 'paddingValues' (lowercase is standard)
+    ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
         ) {
-            // Changed to a standard loop for clarity
-            items(items = myHabitList) { habit ->
+            // 2. Used 'habitList' correctly in the items block
+            items(items = habitList, key = { it.id }) { habit ->
+                // Ensure your Habitcompo parameter names match its definition
                 Habitcompo(
-                    name = habit.name,           // Use data from the list
-                    streak = habit.streak,       // Use data from the list
+                    name = habit.name,
+                    streak = habit.streak,
                     Iscompleted = habit.isCompleted,
-                    onCheckedChange = { /* We will fix this later */}
-                )
-
-
-
+                    onCheckedChange = { isChecked ->
+                        // 3. Use 'viewmodel' (parameter name) to update
+                        viewmodel.toggleHabit(habit, isChecked)
                     }
+                )
+            }
         }
     }
+}
+
+private fun GardenViewModel.toggleHabit(
+    habit: Habit,
+    checked: Boolean
+) {
 }

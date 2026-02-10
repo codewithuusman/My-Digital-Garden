@@ -12,18 +12,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-// Ensure GardenGreen is defined in your theme or locally
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mydigitalgarden.viewmodel.GardenViewModel
+
 val GardenGreen = Color(0xFF2E7D32)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Addhabit(
     onBackClick: () -> Unit,
-    onSaveClick: () -> Unit
+    onSaveClick: () -> Unit,
+    viewModel: GardenViewModel = viewModel()
 ) {
+    // Variable names used here must match what is used inside the Button
     var habitname by remember { mutableStateOf("") }
     var streakfreaquency by remember { mutableStateOf("Daily") }
 
@@ -51,7 +54,6 @@ fun Addhabit(
                 .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            // 1. Input Field
             OutlinedTextField(
                 value = habitname,
                 onValueChange = { habitname = it },
@@ -65,7 +67,6 @@ fun Addhabit(
                 )
             )
 
-            // 2. Frequency Selector
             Column {
                 Text("Frequency", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
                 Spacer(modifier = Modifier.height(8.dp))
@@ -95,12 +96,16 @@ fun Addhabit(
                 }
             }
 
-            // 3. This pushes the button to the bottom
             Spacer(modifier = Modifier.weight(1f))
 
-            // 4. Save Button
             Button(
-                onClick = onSaveClick,
+                onClick = {
+                    // FIX: Ensure variable names match your 'by remember' declarations
+                    if (habitname.isNotEmpty()) {
+                        viewModel.addHabit(habitname, streakfreaquency)
+                        onSaveClick()
+                    } // Fixed the trailing comma syntax error here
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(56.dp),
@@ -112,5 +117,4 @@ fun Addhabit(
                 Text("Plant it", fontSize = 18.sp, color = Color.White)
             }
         }
-    }
-}
+    }}

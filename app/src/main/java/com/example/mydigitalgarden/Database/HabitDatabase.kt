@@ -14,7 +14,10 @@ abstract class HabitDatabase : RoomDatabase() {
         private var INSTANCE: HabitDatabase? = null
         fun getDatabase(context: Context): HabitDatabase {
             return INSTANCE ?: synchronized(this) {
-                Habit.databaseBuilder(context, HabitDatabase::class.java, "habit_database")
+                Room.databaseBuilder(context, HabitDatabase::class.java, "habit_database")
+                    .fallbackToDestructiveMigration()
+                    .build()
+                    .also { INSTANCE = it }
 
 
 
