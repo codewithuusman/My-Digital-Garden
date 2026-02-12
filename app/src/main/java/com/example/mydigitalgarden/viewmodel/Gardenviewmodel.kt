@@ -39,7 +39,7 @@ class GardenViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    // Update (e.g., check off a habit)
+
     fun updateHabit(habit: Habit) {
         viewModelScope.launch {
             habitDao.updateHabit(habit)
