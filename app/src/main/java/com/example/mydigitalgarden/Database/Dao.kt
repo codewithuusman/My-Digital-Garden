@@ -19,7 +19,7 @@ interface HabitDao {
     @Update
     suspend fun updateHabit(habit: Habit)
 
-    // 4. Delete a habit (if you want to remove it)
+    // 4. Delete a habit
     @Delete
     suspend fun deleteHabit(habit: Habit)
 }
