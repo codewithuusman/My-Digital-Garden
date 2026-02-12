@@ -24,7 +24,7 @@ class GardenViewModel(application: Application) : AndroidViewModel(application) 
             initialValue = emptyList() // Start with an empty list
         )
 
-    // 3. The Actions (The "Recipes")
+
 
     // Add a new habit
     fun addHabit(name: String, frequency: String) {
