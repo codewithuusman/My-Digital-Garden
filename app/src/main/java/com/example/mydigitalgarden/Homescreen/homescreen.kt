@@ -26,9 +26,9 @@ import com.example.mydigitalgarden.viewmodel.GardenViewModel
 @Composable
 fun Homescreen(
     onAddClick: () -> Unit,
-    viewmodel: GardenViewModel = viewModel() // Use lowercase 'v' as defined in parameters
+    viewmodel: GardenViewModel = viewModel()
 ) {
-    // 1. Corrected 'viewModel' to 'viewmodel' to match your parameter name
+
     val habitList by viewmodel.allHabits.collectAsState(initial = emptyList())
 
     Scaffold(
