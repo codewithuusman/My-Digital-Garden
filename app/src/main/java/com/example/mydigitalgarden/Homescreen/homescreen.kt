@@ -84,11 +84,4 @@ fun Homescreen(
                 )
             }
         }
-    }
-}
-
-private fun GardenViewModel.toggleHabit(
-    habit: Habit,
-    checked: Boolean
-) {
-}
+    }}
