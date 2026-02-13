@@ -23,7 +23,15 @@ class GardenViewModel(application: Application) : AndroidViewModel(application) 
             started = SharingStarted.WhileSubscribed(5000), // Stop updates if UI is gone for 5s
             initialValue = emptyList() // Start with an empty list
         )
+// Inside Gardenviewmodel.kt
 
+    fun toggleHabit(habit: Habit, isChecked: Boolean) {
+        viewModelScope.launch {
+            // This updates the completion status in your database
+            val updatedHabit = habit.copy(isCompleted = isChecked)
+            habitDao.updateHabit(updatedHabit)
+        }
+    }
 
 
     // Add a new habit
