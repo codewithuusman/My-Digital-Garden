@@ -26,7 +26,7 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "habit_table")
 data class Habit(
-    @PrimaryKey(autoGenerate = true) // Room will automatically set ID: 1, 2, 3.
+    @PrimaryKey(autoGenerate = true) // Room will automatically set ID: 1, 2,
     val id: Int = 0,
 
     val name: String,
