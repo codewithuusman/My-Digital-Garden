@@ -23,7 +23,7 @@ import com.example.mydigitalgarden.ui.theme.GardenWhite
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-// FIX 1: The Data Class is now OUTSIDE the function
+
 @Entity(tableName = "habit_table")
 data class Habit(
     @PrimaryKey(autoGenerate = true) // Room will automatically set ID: 1, 2, 3...
