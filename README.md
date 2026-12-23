@@ -1,48 +1,41 @@
-# My Digital Garden 🌱
+# My Digital Garden
 
-> A modern, gamified habit tracker built with **Kotlin** and **Jetpack Compose**.
+A habit tracker for Android built with Kotlin and Jetpack Compose.
 
-**My Digital Garden** turns personal growth into a nurturing experience. Instead of just checking boxes, users "plant seeds" (habits) and water them daily to keep their streaks alive. This project demonstrates modern Android development practices, including persistent local storage and reactive UI.
+Instead of just checking boxes, you "plant seeds" (habits) and water them each day to keep their streaks alive.
 
-<p align="center">
-  
-<img width="200" height="400" alt="Image" src="https://github.com/user-attachments/assets/f665754b-c836-451a-8270-fff90b1c3f98" />
-<img width="200" height="400" alt="Image" src="https://github.com/user-attachments/assets/194c6887-6683-4392-bb80-6b4dce57ffa5" />
-
-<img width="200" height="400" alt="Image" src="https://github.com/user-attachments/assets/b24390cc-2bbe-43f6-849b-5f95048f9bfa" />
- <img width="200" height="400" alt="Image" src="https://github.com/user-attachments/assets/40d9de5a-b859-4a5d-8a13-1266b413ac23" />
-
-
-
-
+<p>
+<img width="200" alt="My Digital Garden screenshot 1" src="https://github.com/user-attachments/assets/f665754b-c836-451a-8270-fff90b1c3f98" />
+<img width="200" alt="My Digital Garden screenshot 2" src="https://github.com/user-attachments/assets/194c6887-6683-4392-bb80-6b4dce57ffa5" />
+<img width="200" alt="My Digital Garden screenshot 3" src="https://github.com/user-attachments/assets/b24390cc-2bbe-43f6-849b-5f95048f9bfa" />
+<img width="200" alt="My Digital Garden screenshot 4" src="https://github.com/user-attachments/assets/40d9de5a-b859-4a5d-8a13-1266b413ac23" />
 </p>
 
-## ✨ Features
+## What it does
 
-* **🌱 Plant Habits:** Create custom habits with specific names and frequencies (Daily/Weekly).
-* **💧 Track Progress:** Interactive checkboxes to "water" your plants and mark habits as complete.
-* **🔥 Streak System:** Automatically calculates and displays current streaks for each habit.
-* **💾 Persistent Storage:** All data is saved locally using **Room Database**, so you never lose your garden.
-* **🎨 Modern UI:** A clean, organic interface built 100% with **Jetpack Compose** and Material3.
+- Add a habit with a name and a daily or weekly frequency.
+- Tick a habit to "water" it and mark it done.
+- Each habit shows its current streak.
+- Everything is saved locally in Room, so your garden is still there after you close the app.
 
-## 🛠️ Tech Stack
+## Stack
 
-This project is built using the latest recommended Android tools:
+Kotlin, Jetpack Compose (Material 3), MVVM, Room, Coroutines and Flow, Compose Navigation.
 
-* **Language:** [Kotlin](https://kotlinlang.org/)
-* **UI Framework:** [Jetpack Compose](https://developer.android.com/jetpack/compose) (Material3)
-* **Architecture:** MVVM (Model-View-ViewModel)
-* **Database:** [Room](https://developer.android.com/training/data-storage/room) (SQLite abstraction)
-* **Asynchronous:** [Coroutines](https://kotlinlang.org/docs/coroutines-overview.html) & [Flow](https://kotlinlang.org/docs/flow.html)
-* **Navigation:** Compose Navigation
+## How to run
 
-## 📂 Project Structure
+Clone the repo, open it in Android Studio and run the `app` configuration. No API keys or setup needed.
 
-The app follows a clean architecture pattern:
+## Code layout
 
-```text
-com.example.mydigitalgarden
-├── data              # The "Backend" (Room Database, DAO, Entities)
-├── homescreen        # The UI Screens (Home, Add Habit)
-├── ui.theme          # App styling (Colors, Type, Themes)
-└── MainActivity.kt   # Entry point & Navigation setup
+```
+app/src/main/java/com/example/mydigitalgarden
+├── Database     Room database, DAO and entities
+├── Homescreen   home screen and habit list
+├── Addhabit     add-habit screen
+├── viewmodel    GardenViewModel
+├── ui           theme (colors, type)
+└── MainActivity.kt   entry point and navigation
+```
+
+More of my work: [codewithuusman.github.io](https://codewithuusman.github.io)
